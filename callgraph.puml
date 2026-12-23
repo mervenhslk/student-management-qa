@@ -1,0 +1,23 @@
+@startuml
+' Sınıf tanımı
+class MyClass {
+    +registerStudentAdvanced(courseName, s)
+}
+
+class Course {
+    +containsStudent(s)
+    +addStudent(s)
+}
+
+class Student {
+    +hasPassed()
+}
+
+class RegisterResult
+
+' Metod çağrı ilişkileri
+MyClass : registerStudentAdvanced --> findCourse
+MyClass : registerStudentAdvanced --> Course : containsStudent
+MyClass : registerStudentAdvanced --> Course : addStudent
+MyClass : registerStudentAdvanced --> Student : hasPassed
+@enduml
